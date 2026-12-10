@@ -1,0 +1,179 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Courier New', monospace;
+    background: #0d1117;
+    color: #e6edf3;
+    padding: 20px;
+    line-height: 1.6;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #161b22;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #30363d;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.header h1 {
+    font-size: 24px;
+    color: #58a6ff;
+    font-weight: normal;
+}
+.header .date-info {
+    font-size: 18px;
+    color: #8b949e;
+}
+.header .date-info strong {
+    color: #f0f6fc;
+}
+.nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #0d1117;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #30363d;
+}
+.nav .nav-label {
+    color: #8b949e;
+    margin-right: 10px;
+    font-size: 14px;
+}
+.nav a {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #21262d;
+    color: #58a6ff;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    font-size: 14px;
+    transition: all 0.2s;
+    font-family: 'Courier New', monospace;
+}
+.nav a:hover {
+    background: #30363d;
+    border-color: #58a6ff;
+    transform: translateY(-1px);
+}
+.nav a.current {
+    background: #1f6feb;
+    color: #ffffff;
+    border-color: #1f6feb;
+    cursor: default;
+}
+.nav a.current:hover {
+    background: #1f6feb;
+    transform: none;
+}
+.nav .spacer {
+    color: #30363d;
+    padding: 0 5px;
+}
+.log-container {
+    background: #0d1117;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #21262d;
+    max-height: 70vh;
+    overflow-y: auto;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+}
+.log-container::-webkit-scrollbar { width: 10px; }
+.log-container::-webkit-scrollbar-track { background: #161b22; border-radius: 5px; }
+.log-container::-webkit-scrollbar-thumb { background: #30363d; border-radius: 5px; }
+.log-container::-webkit-scrollbar-thumb:hover { background: #484f58; }
+.separator { color: #30363d; font-size: 12px; margin: 8px 0; white-space: pre; opacity: 0.6; }
+.header-line { color: #58a6ff; font-weight: bold; margin: 6px 0 4px 0; font-size: 14px; }
+.log-line { color: #e6edf3; padding: 1px 0; white-space: pre-wrap; word-wrap: break-word; }
+.empty-log {
+    color: #8b949e;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+.empty-log .icon { font-size: 32px; display: block; margin-bottom: 10px; opacity: 0.3; }
+
+/* ===== Markdown-элементы внутри лога ===== */
+.log-line strong { color: #f0f6fc; font-weight: bold; }
+.log-line em { color: #d2a8ff; font-style: italic; }
+.log-line code {
+    background: #21262d;
+    color: #ffa657;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+.log-line h1, .log-line h2, .log-line h3 {
+    color: #58a6ff;
+    margin: 8px 0 4px 0;
+    font-weight: bold;
+}
+.log-line h1 { font-size: 18px; }
+.log-line h2 { font-size: 16px; }
+.log-line h3 { font-size: 14px; }
+.log-line ul, .log-line ol { margin: 4px 0 4px 20px; }
+.log-line blockquote {
+    border-left: 3px solid #30363d;
+    padding-left: 10px;
+    color: #8b949e;
+    margin: 4px 0;
+}
+.log-line a {
+    color: #58a6ff;
+    text-decoration: underline;
+    word-break: break-all;
+}
+.log-line a:hover { color: #79c0ff; text-decoration: none; }
+
+/* ===== Адаптив ===== */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    .container { padding: 15px; }
+    .header { flex-direction: column; align-items: flex-start; }
+    .header h1 { font-size: 20px; }
+    .nav { padding: 10px; gap: 6px; }
+    .nav a { padding: 4px 10px; font-size: 12px; }
+    .log-container { padding: 12px; font-size: 12px; max-height: 60vh; }
+}
+
+/* ===== Печать ===== */
+@media print {
+    .nav { display: none; }
+    body { background: white; color: black; }
+    .container { box-shadow: none; padding: 0; background: white; }
+    .log-container { border: none; padding: 0; max-height: none; overflow: visible; }
+    .separator { color: #ccc; }
+    .log-line a { color: #0366d6; }
+}
+
+.log-line img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin: 6px 0;
+    vertical-align: middle;
+    border: 1px solid #30363d;
+}
+
+.log-line a img {
+    transition: opacity 0.2s, border-color 0.2s;
+}
+.log-line a:hover img {
+    opacity: 0.85;
+    border-color: #58a6ff;
+}
